@@ -1,0 +1,59 @@
+server:
+  port: 10001
+
+spring:
+  application:
+    name: traceability-blockchain
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      database: bctraceability
+      auto-index-creation: true
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=1000,expireAfterWrite=10m
+  # Swagger配置
+  doc:
+    api-docs:
+      path: /api-docs
+    swagger-ui:
+      path: /swagger-ui.html
+      enabled: true
+
+# 区块链配置
+blockchain:
+  webase:
+    group-id: "1"
+    # 使用你在 VM/WeBASE 控制台中注册的地址和端口（截图显示 WeBASE 管理控制台在 192.168.223.130:5000）
+    # NodeManager 与 Front 一般分别运行在 5001/5002 端口
+    node-manager-url: http://192.168.223.130:5001
+    front-url: http://192.168.223.130:5002
+    app-key: ${BLOCKCHAIN_APP_KEY:ub2dKpxj}
+    app-secret: ${BLOCKCHAIN_APP_SECRET:9yfaTynC2eWS768GniBwy8REix4CbEHP}
+    admin-id: ${BLOCKCHAIN_ADMIN_ID:b7c689e38a4f4a3b8f76c351da16e15f}
+    transfer-encrypt: true
+    contract:
+      name: "Trace"
+      path: "FoodTrace/"
+      address: "0x8a11b0898abd242cc98a23051344a267032dcbf2"
+
+# JWT配置
+jwt:
+  secret: ${JWT_SECRET:traceability-secret-key-2025-change-in-production}
+  expire-time: 86400000 # 24小时，单位：毫秒
+
+# 日志配置
+logging:
+  level:
+    com.nlecloud.bctraceability: INFO
+    com.webank.webase.app.sdk: INFO
+    org.springframework.web: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/traceability-blockchain.log
+    max-size: 10MB
+    max-history: 30

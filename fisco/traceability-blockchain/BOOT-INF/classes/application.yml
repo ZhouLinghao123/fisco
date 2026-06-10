@@ -1,0 +1,27 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: traceability-blockchain
+
+# ?????
+blockchain:
+  webase:
+    group-id: "1"
+    node-manager-url: http://10.174.23.123:5001
+    front-url: http://10.174.23.123:5002
+    app-key: ${BLOCKCHAIN_APP_KEY:ub2dKpxj}
+    app-secret: ${BLOCKCHAIN_APP_SECRET:9yfaTynC2eWS768GniBwy8REix4CbEHP}
+    admin-id: ${BLOCKCHAIN_ADMIN_ID:0823f921c88a47279f0001a3513d54c5}
+    transfer-encrypt: true
+    contract:
+      name: "Trace"
+      path: "FoodTrace/"
+      address: "0x8a11b0898abd242cc98a23051344a267032dcbf2"
+
+# ????
+logging:
+  level:
+    com.nlecloud.bctraceability: DEBUG
+    com.webank.webase.app.sdk: INFO
